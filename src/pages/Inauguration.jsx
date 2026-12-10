@@ -6,11 +6,11 @@ import DepthCarousel from '../components/reactbits/DepthCarousel';
 const inaugurationPhotos = [
   {
     title: 'Lamp Lighting Ceremony I',
-    src: './assets/images/inauguration/lighting-1.jpg',
+    src: './assets/images/inauguration/lighting-1.webp',
   },
   {
     title: 'Lamp Lighting Ceremony II',
-    src: './assets/images/inauguration/lighting-2.jpg',
+    src: './assets/images/inauguration/lighting-2.webp',
   },
   {
     title: 'Lamp Lighting Ceremony III',
@@ -18,7 +18,7 @@ const inaugurationPhotos = [
   },
   {
     title: 'Inauguration Parade',
-    src: './assets/images/inauguration/parade.jpg',
+    src: './assets/images/inauguration/parade.webp',
   },
 ];
 

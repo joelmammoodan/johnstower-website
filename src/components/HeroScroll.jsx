@@ -71,7 +71,7 @@ export default function HeroScroll() {
             inset: 0,
             transform: `scale(${imageScale})`,
             transition: 'transform 0.05s linear',
-            backgroundImage: 'url("./assets/images/hero/johns-tower-hero.jpg")',
+            backgroundImage: 'url("./assets/images/hero/johns-tower-hero.webp")',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
@@ -102,47 +102,47 @@ export default function HeroScroll() {
           }}
         >
           <div className="hero-startup">
-          <div className="gold-pill" style={{ marginBottom: '1.25rem' }}>
-            <MapPin size={14} />
-            <span>Pathanapuram, Kollam, Kerala</span>
-          </div>
+            <div className="gold-pill" style={{ marginBottom: '1.25rem' }}>
+              <MapPin size={14} />
+              <span>Pathanapuram, Kollam, Kerala</span>
+            </div>
 
-          <h1
-            style={{
-              fontSize: 'clamp(2.8rem, 7vw, 5.2rem)',
-              fontWeight: 800,
-              marginBottom: '1.25rem',
-            }}
-          >
-            <BlurText text="Johns Tower" />
-          </h1>
+            <h1
+              style={{
+                fontSize: 'clamp(2.8rem, 7vw, 5.2rem)',
+                fontWeight: 800,
+                marginBottom: '1.25rem',
+              }}
+            >
+              <BlurText text="Johns Tower" />
+            </h1>
 
-          <p
-            style={{
-              fontSize: 'clamp(1.05rem, 2vw, 1.35rem)',
-              color: 'var(--text-secondary)',
-              maxWidth: '640px',
-              margin: '0 auto 2.5rem',
-            }}
-          >
-            A landmark commercial destination in the heart of Pathanapuram — designed for{' '}
-            <ShinyText text="modern enterprise & retail excellence" />.
-          </p>
+            <p
+              style={{
+                fontSize: 'clamp(1.05rem, 2vw, 1.35rem)',
+                color: 'var(--text-secondary)',
+                maxWidth: '640px',
+                margin: '0 auto 2.5rem',
+              }}
+            >
+              A landmark commercial destination in the heart of Pathanapuram — designed for{' '}
+              <ShinyText text="modern enterprise & retail excellence" />.
+            </p>
 
-          <div
-            style={{
-              display: 'inline-flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '0.4rem',
-              color: 'var(--accent-gold-light)',
-              fontSize: '0.85rem',
-              fontFamily: 'var(--font-primary)',
-            }}
-          >
-            <span>Scroll to explore the building</span>
-            <ChevronDown size={20} style={{ animation: 'bounce 2s infinite' }} />
-          </div>
+            <div
+              style={{
+                display: 'inline-flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '0.4rem',
+                color: 'var(--accent-gold-light)',
+                fontSize: '0.85rem',
+                fontFamily: 'var(--font-primary)',
+              }}
+            >
+              <span>Scroll to explore the building</span>
+              <ChevronDown size={20} style={{ animation: 'bounce 2s infinite' }} />
+            </div>
           </div>
         </div>
 
@@ -152,6 +152,7 @@ export default function HeroScroll() {
           style={{
             position: 'absolute',
             zIndex: 3,
+            paddingTop: '5.5rem',
             opacity: revealOpacity,
             transform: `translateY(${revealTranslateY}px)`,
             pointerEvents: revealOpacity < 0.2 ? 'none' : 'auto',

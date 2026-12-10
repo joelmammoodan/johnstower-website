@@ -4,35 +4,56 @@ import DepthCarousel from './reactbits/DepthCarousel';
 import FadeInView from './reactbits/FadeInView';
 
 const exteriorItems = [
-  { id: 1, type: 'exterior', title: 'Johns Tower — Main Elevation', src: './assets/images/exterior/building-new.jpg' },
-  { id: 2, type: 'exterior', title: 'Front View I', src: './assets/images/exterior/tower-front-1.jpg' },
-  { id: 3, type: 'exterior', title: 'Front View II', src: './assets/images/exterior/tower-front-2.jpg' },
-  { id: 4, type: 'exterior', title: 'Long View I', src: './assets/images/exterior/tower-long-1.jpg' },
-  { id: 5, type: 'exterior', title: 'Long View II', src: './assets/images/exterior/tower-long-2.jpg' },
-  { id: 6, type: 'exterior', title: 'Long View III', src: './assets/images/exterior/tower-long-3.jpg' },
-  { id: 7, type: 'exterior', title: 'Architectural Angle', src: './assets/images/exterior/tower-tilted.jpg' },
+  { image: './assets/images/exterior/building-new.webp', alt: 'Johns Tower — Main Elevation' },
+  { image: './assets/images/exterior/tower-front-1.webp', alt: 'Front View I' },
+  { image: './assets/images/exterior/tower-front-2.webp', alt: 'Front View II' },
+  { image: './assets/images/exterior/tower-long-1.webp', alt: 'Long View I' },
+  { image: './assets/images/exterior/tower-long-2.webp', alt: 'Long View II' },
+  { image: './assets/images/exterior/tower-long-3.webp', alt: 'Long View III' },
+  { image: './assets/images/exterior/tower-tilted.webp', alt: 'Architectural Angle' },
 ];
 
 const interiorItems = [
-  { id: 8, type: 'interior', title: 'Interior Space I', src: './assets/images/interior/interior-1.jpg' },
-  { id: 9, type: 'interior', title: 'Interior Space II', src: './assets/images/interior/interior-2.jpg' },
-  { id: 10, type: 'interior', title: 'Interior Space III', src: './assets/images/interior/interior-3.jpg' },
-  { id: 11, type: 'interior', title: 'Interior Space IV', src: './assets/images/interior/interior-4.jpg' },
-  { id: 12, type: 'interior', title: 'Interior Space V', src: './assets/images/interior/interior-5.jpg' },
-  { id: 13, type: 'interior', title: 'Interior Space VI', src: './assets/images/interior/interior-6.jpg' },
+  { image: './assets/images/interior/interior-1.webp', alt: 'Interior Space I' },
+  { image: './assets/images/interior/interior-2.webp', alt: 'Interior Space II' },
+  { image: './assets/images/interior/interior-3.webp', alt: 'Interior Space III' },
+  { image: './assets/images/interior/interior-4.webp', alt: 'Interior Space IV' },
+  { image: './assets/images/interior/interior-5.webp', alt: 'Interior Space V' },
+  { image: './assets/images/interior/interior-6.webp', alt: 'Interior Space VI' },
 ];
 
 const inaugurationItems = [
-  { id: 14, type: 'inauguration', title: 'Lamp Lighting Ceremony I', src: './assets/images/inauguration/lighting-1.jpg' },
-  { id: 15, type: 'inauguration', title: 'Lamp Lighting Ceremony II', src: './assets/images/inauguration/lighting-2.jpg' },
-  { id: 16, type: 'inauguration', title: 'Lamp Lighting Ceremony III', src: './assets/images/inauguration/lighting-3.jpeg' },
-  { id: 17, type: 'inauguration', title: 'Inauguration Parade', src: './assets/images/inauguration/parade.jpg' },
+  { image: './assets/images/inauguration/lighting-1.webp', alt: 'Lamp Lighting Ceremony I' },
+  { image: './assets/images/inauguration/lighting-2.webp', alt: 'Lamp Lighting Ceremony II' },
+  { image: './assets/images/inauguration/lighting-3.webp', alt: 'Lamp Lighting Ceremony III' },
+  { image: './assets/images/inauguration/parade.webp', alt: 'Inauguration Parade' },
 ];
 
 const sections = [
-  { label: 'Exterior', subtitle: 'Architectural facade, road frontage, and evening views', items: exteriorItems },
-  { label: 'Interior', subtitle: 'Spacious commercial floor plates and modern interiors', items: interiorItems },
-  { label: 'Inauguration', subtitle: 'Memorable moments from the grand opening ceremony', items: inaugurationItems },
+  {
+    eyebrow: 'Inauguration',
+    title: 'Inaugurated in August 2016',
+    description:
+      'Johns Tower was officially inaugurated in August 2016 with a grand ceremony—bringing together community leaders, dignitaries, and well-wishers to celebrate a new commercial landmark in Pathanapuram.',
+    items: inaugurationItems,
+    reverse: false,
+  },
+  {
+    eyebrow: 'Exterior',
+    title: 'ACP Cladding & High-Grade Glass Facade',
+    description:
+      'Finished with modern ACP tiles and high-grade architectural glass, maintained with periodic cleaning to keep the building looking pristine. Prominently located at Pidavoor Junction, opposite Canara Bank.',
+    items: exteriorItems,
+    reverse: false,
+  },
+  {
+    eyebrow: 'Interior',
+    title: '4,200 Sq. Ft. Per Floor',
+    description:
+      'Each floor spans 4,200 sq. ft. of open, versatile commercial space—featuring clean tiling throughout every floor, bright natural light, and flexible layouts ready for retail or corporate offices.',
+    items: interiorItems,
+    reverse: true,
+  }
 ];
 
 export default function GallerySection() {
@@ -41,31 +62,77 @@ export default function GallerySection() {
   return (
     <section id="gallery" className="section-padding" style={{ background: 'var(--bg-secondary)' }}>
       <div className="container">
-        <div className="section-header">
-          <span className="gold-pill">Gallery</span>
-          <h2>Exterior, Interior &amp; Inauguration</h2>
-          <p>
-            Explore the architecture, commercial interiors, and grand opening highlights of Johns
-            Tower. Click any center photo to view it full-size.
-          </p>
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '4.5rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '5.5rem' }}>
           {sections.map((sec) => (
-            <FadeInView key={sec.label}>
-              <div style={{ marginBottom: '1rem' }}>
-                <h3 style={{ fontSize: '1.65rem', fontWeight: 700, marginBottom: '0.25rem' }}>
-                  {sec.label}
-                </h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                  {sec.subtitle}
-                </p>
+            <FadeInView key={sec.eyebrow}>
+              <div
+                className={`split-row ${sec.reverse ? 'split-reverse' : ''}`}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                  gap: '3rem',
+                  alignItems: 'center',
+                }}
+              >
+                <div className="split-text">
+                  <span className="gold-pill" style={{ marginBottom: '0.85rem' }}>
+                    {sec.eyebrow}
+                  </span>
+                  <h2
+                    style={{
+                      fontSize: 'clamp(1.85rem, 3.5vw, 2.6rem)',
+                      fontWeight: 700,
+                      marginBottom: '1rem',
+                    }}
+                  >
+                    {sec.title}
+                  </h2>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '1.02rem', lineHeight: 1.7 }}>
+                    {sec.description}
+                  </p>
+                </div>
+
+                <div className="split-carousel" style={{ height: '480px', position: 'relative' }}>
+                  <DepthCarousel
+                    items={sec.items}
+                    depth={220}
+                    spread={90}
+                    tilt={22}
+                    tiltDirection="right"
+                    perspective={1400}
+                    visibleCards={4}
+                    falloff={0.2}
+                    blur={6}
+                    autoplay={false}
+                    loop
+                    cardWidth={300}
+                    cardHeight={380}
+                    radius={18}
+                    tint="#05060a"
+                    duration={700}
+                    ease="power3.out"
+                    autoplayDelay={3200}
+                    showControls
+                    showIndicators
+                    onItemClick={(item) => setLightbox(item)}
+                  />
+                </div>
               </div>
-              <DepthCarousel items={sec.items} onItemClick={(item) => setLightbox(item)} />
             </FadeInView>
           ))}
         </div>
       </div>
+
+      <style>{`
+        @media (min-width: 769px) {
+          .split-reverse .split-text {
+            order: 2;
+          }
+          .split-reverse .split-carousel {
+            order: 1;
+          }
+        }
+      `}</style>
 
       {/* Lightbox Modal */}
       {lightbox && (
@@ -103,8 +170,8 @@ export default function GallerySection() {
               <X size={28} />
             </button>
             <img
-              src={lightbox.src}
-              alt={lightbox.title}
+              src={lightbox.image || lightbox.src}
+              alt={lightbox.alt || lightbox.title}
               style={{ width: '100%', borderRadius: '14px', maxHeight: '80vh', objectFit: 'cover' }}
             />
             <p
@@ -115,7 +182,7 @@ export default function GallerySection() {
                 textAlign: 'center',
               }}
             >
-              {lightbox.title}
+              {lightbox.alt || lightbox.title}
             </p>
           </div>
         </div>

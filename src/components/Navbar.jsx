@@ -2,14 +2,21 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
 export default function Navbar({ currentPage, onNavigate }) {
-  const [scrolled, setScrolled] = useState(false);
+  const [visible, setVisible] = useState(currentPage !== 'home');
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      if (currentPage !== 'home') {
+        setVisible(true);
+        return;
+      }
+      setVisible(window.scrollY > window.innerHeight * 0.35);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [currentPage]);
 
   const handleNav = (page, hash) => {
     setMenuOpen(false);
@@ -24,8 +31,11 @@ export default function Navbar({ currentPage, onNavigate }) {
         left: 0,
         right: 0,
         zIndex: 50,
-        transition: 'background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease',
-        backgroundColor: scrolled ? 'rgba(10, 12, 16, 0.96)' : 'rgba(10, 12, 16, 0.82)',
+        transition: 'opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
+        opacity: visible ? 1 : 0,
+        transform: visible ? 'translateY(0)' : 'translateY(-100%)',
+        pointerEvents: visible ? 'auto' : 'none',
+        backgroundColor: 'rgba(10, 12, 16, 0.94)',
         backdropFilter: 'blur(12px)',
         borderBottom: '1px solid var(--border-subtle)',
       }}

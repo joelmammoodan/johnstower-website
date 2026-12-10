@@ -36,7 +36,7 @@ export default function OwnerSection() {
               }}
             >
               <img
-                src="./assets/images/owner/owner.jpg"
+                src="./assets/images/owner/owner.webp"
                 alt="Founder & Owner of Johns Tower"
                 loading="lazy"
                 style={{
