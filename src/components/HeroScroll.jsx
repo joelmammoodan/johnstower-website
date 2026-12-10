@@ -1,0 +1,256 @@
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, MapPin, Layers, Car, ShieldCheck } from 'lucide-react';
+import BlurText from './reactbits/BlurText';
+import ShinyText from './reactbits/ShinyText';
+
+export default function HeroScroll() {
+  const wrapperRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let rafId = null;
+
+    const updateProgress = () => {
+      const el = wrapperRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const totalScrollable = el.offsetHeight - window.innerHeight;
+      if (totalScrollable <= 0) return;
+      const current = Math.min(Math.max(-rect.top / totalScrollable, 0), 1);
+      setProgress(current);
+    };
+
+    const onScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateProgress);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    updateProgress();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  // Derived animation values from scroll progress (0 -> 1)
+  // Phase 1 fades out completely by 0.32, leaving a clean gap (0.32 -> 0.48) before Phase 2 appears
+  const titleOpacity = Math.max(1 - progress * 3.1, 0);
+  const titleTranslateY = -progress * 100;
+  const imageScale = 1 + progress * 0.12;
+  const overlayOpacity = 0.68 + progress * 0.28;
+  const revealOpacity = Math.min(Math.max((progress - 0.48) * 3.2, 0), 1);
+  const revealTranslateY = (1 - revealOpacity) * 40;
+
+  return (
+    <section
+      id="hero"
+      ref={wrapperRef}
+      style={{
+        position: 'relative',
+        height: '220vh',
+        backgroundColor: 'var(--bg-primary)',
+      }}
+    >
+      <div
+        style={{
+          position: 'sticky',
+          top: 0,
+          height: '100vh',
+          width: '100%',
+          overflow: 'hidden',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        {/* Background Architectural Visual */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            transform: `scale(${imageScale})`,
+            transition: 'transform 0.05s linear',
+            backgroundImage: 'url("./assets/images/hero/johns-tower-hero.jpg")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+
+        {/* Dynamic Dark Gradient Overlay */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: `linear-gradient(180deg, rgba(15,17,21,${overlayOpacity}) 0%, rgba(15,17,21,${Math.min(
+              overlayOpacity + 0.2,
+              0.96
+            )}) 0%)`,
+          }}
+        />
+
+        {/* Phase 1: Initial Hero Title (fades out as you scroll) */}
+        <div
+          className="container"
+          style={{
+            position: 'relative',
+            zIndex: 2,
+            textAlign: 'center',
+            opacity: titleOpacity,
+            transform: `translateY(${titleTranslateY}px)`,
+            pointerEvents: titleOpacity < 0.1 ? 'none' : 'auto',
+          }}
+        >
+          <div className="hero-startup">
+          <div className="gold-pill" style={{ marginBottom: '1.25rem' }}>
+            <MapPin size={14} />
+            <span>Pathanapuram, Kollam, Kerala</span>
+          </div>
+
+          <h1
+            style={{
+              fontSize: 'clamp(2.8rem, 7vw, 5.2rem)',
+              fontWeight: 800,
+              marginBottom: '1.25rem',
+            }}
+          >
+            <BlurText text="Johns Tower" />
+          </h1>
+
+          <p
+            style={{
+              fontSize: 'clamp(1.05rem, 2vw, 1.35rem)',
+              color: 'var(--text-secondary)',
+              maxWidth: '640px',
+              margin: '0 auto 2.5rem',
+            }}
+          >
+            A landmark commercial destination in the heart of Pathanapuram — designed for{' '}
+            <ShinyText text="modern enterprise & retail excellence" />.
+          </p>
+
+          <div
+            style={{
+              display: 'inline-flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: '0.4rem',
+              color: 'var(--accent-gold-light)',
+              fontSize: '0.85rem',
+              fontFamily: 'var(--font-primary)',
+            }}
+          >
+            <span>Scroll to explore the building</span>
+            <ChevronDown size={20} style={{ animation: 'bounce 2s infinite' }} />
+          </div>
+          </div>
+        </div>
+
+        {/* Phase 2: Scroll-Revealed Building Details */}
+        <div
+          className="container"
+          style={{
+            position: 'absolute',
+            zIndex: 3,
+            opacity: revealOpacity,
+            transform: `translateY(${revealTranslateY}px)`,
+            pointerEvents: revealOpacity < 0.2 ? 'none' : 'auto',
+          }}
+        >
+          <div style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
+            <span className="gold-pill" style={{ marginBottom: '1rem' }}>
+              Architectural Overview
+            </span>
+            <h2
+              style={{
+                fontSize: 'clamp(2rem, 4.5vw, 3.4rem)',
+                fontWeight: 700,
+                marginBottom: '1rem',
+              }}
+            >
+              Built for Visibility, Scale &amp; Convenience
+            </h2>
+            <p
+              style={{
+                color: 'var(--text-secondary)',
+                fontSize: '1.08rem',
+                maxWidth: '680px',
+                margin: '0 auto 2.5rem',
+              }}
+            >
+              Strategically positioned on the main commercial corridor of Pathanapuram, Johns Tower
+              combines contemporary glass-and-concrete architecture with effortless access for
+              customers and businesses across Kollam district.
+            </p>
+
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+                gap: '1.25rem',
+                textAlign: 'left',
+              }}
+            >
+              {[
+                { icon: Layers, label: 'Multi-Floor', value: 'Retail & Office Suites' },
+                { icon: Car, label: 'Dedicated', value: 'Ample Customer Parking' },
+                { icon: ShieldCheck, label: '24/7 Power', value: 'Backup & Security' },
+                { icon: MapPin, label: 'Prime Hub', value: 'Pathanapuram Town' },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.label}
+                    style={{
+                      background: 'rgba(28, 32, 41, 0.78)',
+                      backdropFilter: 'blur(10px)',
+                      border: '1px solid rgba(197, 155, 72, 0.28)',
+                      borderRadius: '14px',
+                      padding: '1.25rem',
+                    }}
+                  >
+                    <Icon size={20} color="var(--accent-gold)" style={{ marginBottom: '0.6rem' }} />
+                    <div
+                      style={{
+                        fontFamily: 'var(--font-primary)',
+                        fontWeight: 700,
+                        fontSize: '1.05rem',
+                      }}
+                    >
+                      {item.label}
+                    </div>
+                    <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+                      {item.value}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes bounce {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(6px); }
+        }
+        @keyframes heroStartup {
+          0% {
+            opacity: 0;
+            transform: translateY(28px) scale(0.96);
+            filter: blur(8px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+          }
+        }
+        .hero-startup {
+          animation: heroStartup 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+      `}</style>
+    </section>
+  );
+}
