@@ -87,13 +87,7 @@ export default function Navbar({ currentPage, onNavigate }) {
           <button onClick={() => handleNav('home', '#gallery')} className="nav-link">
             Exterior & Interior
           </button>
-          <button
-            onClick={() => handleNav('inauguration')}
-            className="nav-link"
-            style={{
-              color: currentPage === 'inauguration' ? 'var(--accent-gold-light)' : undefined,
-            }}
-          >
+          <button onClick={() => handleNav('home', '#inauguration')} className="nav-link">
             Inauguration
           </button>
           <button
@@ -152,7 +146,7 @@ export default function Navbar({ currentPage, onNavigate }) {
           <button onClick={() => handleNav('home', '#gallery')} className="nav-link" style={{ textAlign: 'left' }}>
             Exterior & Interior
           </button>
-          <button onClick={() => handleNav('inauguration')} className="nav-link" style={{ textAlign: 'left' }}>
+          <button onClick={() => handleNav('home', '#inauguration')} className="nav-link" style={{ textAlign: 'left' }}>
             Inauguration
           </button>
           <button onClick={() => handleNav('home', '#contact')} className="nav-link" style={{ textAlign: 'left', color: 'var(--accent-gold)' }}>

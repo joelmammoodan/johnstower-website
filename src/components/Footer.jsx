@@ -16,15 +16,37 @@ export default function Footer({ onNavigate }) {
           flexWrap: 'wrap',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: '1rem',
+          gap: '1.5rem',
         }}
       >
-        <div>
-          <strong style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-primary)' }}>
-            JOHNS TOWER
-          </strong>{' '}
-          — Pathanapuram, Kollam, Kerala
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+          <div>
+            <strong style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-primary)' }}>
+              JOHNS TOWER
+            </strong>{' '}
+            — Pidavoor P.O., Pathanapuram, Kollam, Kerala
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', fontSize: '0.85rem' }}>
+            <span>
+              Phone:{' '}
+              <a href="tel:+918086137286" style={{ color: 'var(--accent-gold-light)' }}>
+                +91 8086137286
+              </a>{' '}
+              /{' '}
+              <a href="tel:+96566260430" style={{ color: 'var(--accent-gold-light)' }}>
+                +965 66260430
+              </a>
+            </span>
+            <span>•</span>
+            <span>
+              Email:{' '}
+              <a href="mailto:mj.binoy@gmail.com" style={{ color: 'var(--accent-gold-light)' }}>
+                mj.binoy@gmail.com
+              </a>
+            </span>
+          </div>
         </div>
+
         <div style={{ display: 'flex', gap: '1.5rem' }}>
           <button
             onClick={() => onNavigate('home', '#details')}
@@ -39,7 +61,7 @@ export default function Footer({ onNavigate }) {
             Clients
           </button>
           <button
-            onClick={() => onNavigate('inauguration')}
+            onClick={() => onNavigate('home', '#inauguration')}
             style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer' }}
           >
             Inauguration

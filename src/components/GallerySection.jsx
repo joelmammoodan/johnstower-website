@@ -48,9 +48,9 @@ const sections = [
   },
   {
     eyebrow: 'Interior',
-    title: '4,200 Sq. Ft. Per Floor',
+    title: '1,200 Sq. Ft. Per Floor',
     description:
-      'Each floor spans 4,200 sq. ft. of open, versatile commercial space—featuring clean tiling throughout every floor, bright natural light, and flexible layouts ready for retail or corporate offices.',
+      'Each floor spans 1,200 sq. ft. of open, versatile commercial space—featuring clean tiling throughout every floor, bright natural light, and flexible layouts ready for retail or corporate offices.',
     items: interiorItems,
     reverse: true,
   }
@@ -63,10 +63,11 @@ export default function GallerySection() {
     <section id="gallery" className="section-padding" style={{ background: 'var(--bg-secondary)' }}>
       <div className="container">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '5.5rem' }}>
-          {sections.map((sec) => (
+          {sections.map((sec, idx) => (
             <FadeInView key={sec.eyebrow}>
               <div
-                className={`split-row ${sec.reverse ? 'split-reverse' : ''}`}
+                id={sec.eyebrow.toLowerCase()}
+                className={`split-row ${idx % 2 === 1 ? 'split-reverse' : ''}`}
                 style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
