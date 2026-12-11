@@ -11,7 +11,7 @@ const specs = [
   },
   {
     title: 'Modern Utilities & Lift Access',
-    desc: 'High-speed elevator access, 24/7 generator backup, CCTV surveillance, and dedicated visitor parking.',
+    desc: '24/7 generator backup, CCTV surveillance, and dedicated visitor parking.',
   },
 ];
 
