@@ -71,7 +71,7 @@ export default function OwnerSection() {
                 marginBottom: '1.5rem',
               }}
             >
-              <BlurText text="A Dream Built in Honor of a Father" />
+              <BlurText text="A Dream Built in Honor of my Father" />
             </h2>
 
             <blockquote
