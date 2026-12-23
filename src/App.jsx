@@ -8,6 +8,10 @@ import GallerySection from './components/GallerySection';
 import ContactSection from './components/ContactSection';
 import Inauguration from './pages/Inauguration';
 import Footer from './components/Footer';
+import Snowfall from './components/Snowfall';
+import SnowBorder from './components/SnowBorder';
+
+const isChristmasActive = () => new Date() <= new Date('2026-12-27T23:59:59');
 
 export default function App() {
   const [page, setPage] = useState(() =>
@@ -42,16 +46,22 @@ export default function App() {
 
   return (
     <>
+      {isChristmasActive() && <Snowfall />}
       <Navbar currentPage={page} onNavigate={handleNavigate} />
       {page === 'inauguration' ? (
         <Inauguration onBack={() => handleNavigate('home', '#hero')} />
       ) : (
         <main>
           <HeroScroll />
+          {isChristmasActive() && <SnowBorder seed={1} />}
           <BuildingDetails />
+          {isChristmasActive() && <SnowBorder seed={2} />}
           <OwnerSection />
+          {isChristmasActive() && <SnowBorder seed={3} />}
           <ClientsSection />
+          {isChristmasActive() && <SnowBorder seed={4} />}
           <GallerySection />
+          {isChristmasActive() && <SnowBorder seed={5} />}
           <ContactSection />
         </main>
       )}

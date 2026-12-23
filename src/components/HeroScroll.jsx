@@ -2,6 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, MapPin, Layers, Car, ShieldCheck } from 'lucide-react';
 import BlurText from './reactbits/BlurText';
 import ShinyText from './reactbits/ShinyText';
+import DriftWall from './reactbits/DriftWall';
+
+const driftImages = [
+  './assets/images/exterior/building-new.webp',
+  './assets/images/exterior/tower-front-1.webp',
+  './assets/images/interior/interior-1.webp',
+  './assets/images/exterior/tower-long-1.webp',
+  './assets/images/inauguration/lighting-1.webp',
+  './assets/images/interior/interior-2.webp',
+  './assets/images/exterior/tower-tilted.webp',
+];
 
 export default function HeroScroll() {
   const wrapperRef = useRef(null);
@@ -34,11 +45,10 @@ export default function HeroScroll() {
   }, []);
 
   // Derived animation values from scroll progress (0 -> 1)
-  // Phase 1 fades out completely by 0.32, leaving a clean gap (0.32 -> 0.48) before Phase 2 appears
-  const titleOpacity = Math.max(1 - progress * 3.1, 0);
-  const titleTranslateY = -progress * 100;
-  const imageScale = 1 + progress * 0.12;
-  const overlayOpacity = 0.68 + progress * 0.28;
+  // Phase 1 fades out smoothly in place by 0.32, leaving a clean gap (0.32 -> 0.48) before Phase 2 appears
+  const subOpacity = Math.max(1 - progress * 3.2, 0);
+  const titleOpacity = Math.max(1 - progress * 3.2, 0);
+  const overlayOpacity = 0.45 + progress * 0.3;
   const revealOpacity = Math.min(Math.max((progress - 0.48) * 3.2, 0), 1);
   const revealTranslateY = (1 - revealOpacity) * 40;
 
@@ -64,18 +74,8 @@ export default function HeroScroll() {
           justifyContent: 'center',
         }}
       >
-        {/* Background Architectural Visual */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            transform: `scale(${imageScale})`,
-            transition: 'transform 0.05s linear',
-            backgroundImage: 'url("./assets/images/hero/johns-tower-hero.webp")',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
+        {/* DriftWall Cinematic Background */}
+        <DriftWall images={driftImages} opacity={Math.max(0.55 - progress * 0.2, 0.28)} />
 
         {/* Dynamic Dark Gradient Overlay */}
         <div
@@ -89,33 +89,67 @@ export default function HeroScroll() {
           }}
         />
 
-        {/* Phase 1: Initial Hero Title (fades out as you scroll) */}
+        {/* Phase 1: Initial Hero Title (Moves to top-left app bar) */}
         <div
           className="container"
           style={{
             position: 'relative',
-            zIndex: 2,
+            zIndex: 60,
             textAlign: 'center',
             opacity: titleOpacity,
-            transform: `translateY(${titleTranslateY}px)`,
+            visibility: titleOpacity <= 0.02 ? 'hidden' : 'visible',
             pointerEvents: titleOpacity < 0.1 ? 'none' : 'auto',
           }}
         >
           <div className="hero-startup">
-            <div className="gold-pill" style={{ marginBottom: '1.25rem' }}>
+            <div className="gold-pill" style={{ marginBottom: '1.25rem', opacity: subOpacity }}>
               <MapPin size={14} />
               <span>Pathanapuram, Kollam, Kerala</span>
             </div>
 
-            <h1
-              style={{
-                fontSize: 'clamp(2.8rem, 7vw, 5.2rem)',
-                fontWeight: 800,
-                marginBottom: '1.25rem',
-              }}
-            >
-              <BlurText text="Johns Tower" />
-            </h1>
+            <div style={{ position: 'relative', display: 'block', width: 'fit-content', margin: '0 auto 1.35rem' }}>
+              {new Date() <= new Date('2026-12-27T23:59:59') && (
+                <svg
+                  width="98"
+                  height="90"
+                  viewBox="0 0 24 22"
+                  fill="none"
+                  aria-hidden="true"
+                  style={{
+                    position: 'absolute',
+                    top: '-34px',
+                    left: '-18px',
+                    transform: 'rotate(-24deg)',
+                    pointerEvents: 'none',
+                    zIndex: 3,
+                    filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.55))',
+                  }}
+                >
+                  <path d="M4 15C5 7 12 3 19 6C16 9 16 12 17 15H4Z" fill="#d62828" />
+                  <circle cx="20" cy="6" r="2.5" fill="#ffffff" />
+                  <rect x="2" y="14" width="16" height="4" rx="2" fill="#ffffff" />
+                </svg>
+              )}
+              <h1
+                style={{
+                  fontSize: 'clamp(2.6rem, 6.5vw, 5.2rem)',
+                  fontWeight: 800,
+                  letterSpacing: '-0.04em',
+                  lineHeight: 0.95,
+                  backgroundImage: 'url("./assets/images/hero/johns-tower-hero.webp")',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center 42%',
+                  WebkitBackgroundClip: 'text',
+                  backgroundClip: 'text',
+                  color: 'transparent',
+                  WebkitTextStroke: '1px rgba(255, 255, 255, 0.22)',
+                  filter: 'brightness(0.95) contrast(1.02) drop-shadow(0 10px 28px rgba(0,0,0,0.85))',
+                  textTransform: 'uppercase',
+                }}
+              >
+                Johns Tower
+              </h1>
+            </div>
 
             <p
               style={{
@@ -123,6 +157,7 @@ export default function HeroScroll() {
                 color: 'var(--text-secondary)',
                 maxWidth: '640px',
                 margin: '0 auto 2.5rem',
+                opacity: subOpacity,
               }}
             >
               A landmark commercial destination in the heart of Pathanapuram — designed for{' '}
@@ -138,6 +173,7 @@ export default function HeroScroll() {
                 color: 'var(--accent-gold-light)',
                 fontSize: '0.85rem',
                 fontFamily: 'var(--font-primary)',
+                opacity: subOpacity,
               }}
             >
               <span>Scroll to explore the building</span>
@@ -154,6 +190,7 @@ export default function HeroScroll() {
             zIndex: 3,
             paddingTop: '5.5rem',
             opacity: revealOpacity,
+            visibility: revealOpacity <= 0.02 ? 'hidden' : 'visible',
             transform: `translateY(${revealTranslateY}px)`,
             pointerEvents: revealOpacity < 0.2 ? 'none' : 'auto',
           }}

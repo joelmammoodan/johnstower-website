@@ -156,3 +156,9 @@ img {
     animation: none;
   }
 }
+
+/* Hide snowpile text-piling overlays while keeping falling snow & lights */
+[class*="snowpile-pile"],
+[data-snowpile-pile] {
+  display: none !important;
+}
