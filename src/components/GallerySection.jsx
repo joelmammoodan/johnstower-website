@@ -70,7 +70,7 @@ export default function GallerySection() {
                 className={`split-row ${idx % 2 === 1 ? 'split-reverse' : ''}`}
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
                   gap: '3rem',
                   alignItems: 'center',
                 }}

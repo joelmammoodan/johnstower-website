@@ -50,7 +50,7 @@ export default function Navbar({ currentPage, onNavigate }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          height: '72px',
+          height: 'clamp(56px, 8vw, 72px)',
         }}
       >
         <button
@@ -63,7 +63,7 @@ export default function Navbar({ currentPage, onNavigate }) {
             cursor: 'pointer',
             fontFamily: 'var(--font-primary)',
             fontWeight: 700,
-            fontSize: '1.15rem',
+            fontSize: 'clamp(0.95rem, 2.2vw, 1.15rem)',
             letterSpacing: '-0.02em',
             opacity: navOpacity,
             transition: 'opacity 0.2s ease',
@@ -98,8 +98,8 @@ export default function Navbar({ currentPage, onNavigate }) {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '2rem',
-            fontSize: '0.92rem',
+            gap: 'clamp(1rem, 2.5vw, 2rem)',
+            fontSize: 'clamp(0.82rem, 1.2vw, 0.92rem)',
             fontWeight: 500,
           }}
         >

@@ -1,20 +1,18 @@
 import { MapPin, ArrowUpRight, Phone, Mail } from 'lucide-react';
-import FadeInView from './reactbits/FadeInView';
 
 export default function ContactSection() {
   return (
     <section id="contact" className="section-padding" style={{ background: 'var(--bg-primary)' }}>
       <div className="container">
-        <FadeInView>
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
               gap: '2rem',
               background: 'var(--bg-card)',
               border: '1px solid var(--border-subtle)',
               borderRadius: '20px',
-              padding: '2.5rem',
+              padding: 'clamp(1rem, 4vw, 2.5rem)',
               alignItems: 'center',
             }}
           >
@@ -86,6 +84,8 @@ export default function ContactSection() {
 
             <div
               style={{
+                width: '100%',
+                minWidth: 0,
                 borderRadius: '14px',
                 overflow: 'hidden',
                 border: '1px solid var(--border-subtle)',
@@ -94,15 +94,15 @@ export default function ContactSection() {
                 flexDirection: 'column',
               }}
             >
-              <iframe
-                title="Johns Tower — Pidavoor P.O., Pathanapuram"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3939.864796687314!2d76.8567829!3d9.0760797!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b06731bbd7e4f69%3A0x3547ab737db700c0!2sJohn%27s%20Tower!5e0!3m2!1sen!2sin!4v1796791380874!5m2!1sen!2sin"
-                width="100%"
-                height="240"
-                style={{ border: 0, display: 'block' }}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              <div style={{ position: 'relative', width: '100%', height: '240px' }}>
+                <iframe
+                  title="Johns Tower — Pidavoor P.O., Pathanapuram"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3939.864796687314!2d76.8567829!3d9.0760797!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b06731bbd7e4f69%3A0x3547ab737db700c0!2sJohn%27s%20Tower!5e0!3m2!1sen!2sin!4v1796791380874!5m2!1sen!2sin"
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, display: 'block' }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
               <div
                 style={{
                   padding: '0.85rem 1.25rem',
@@ -133,7 +133,6 @@ export default function ContactSection() {
               </div>
             </div>
           </div>
-        </FadeInView>
       </div>
     </section>
   );

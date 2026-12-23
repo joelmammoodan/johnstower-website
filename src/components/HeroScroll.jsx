@@ -5,13 +5,13 @@ import ShinyText from './reactbits/ShinyText';
 import DriftWall from './reactbits/DriftWall';
 
 const driftImages = [
+  './assets/images/hero/johns-tower-hero.webp',
   './assets/images/exterior/building-new.webp',
-  './assets/images/exterior/tower-front-1.webp',
   './assets/images/interior/interior-1.webp',
-  './assets/images/exterior/tower-long-1.webp',
-  './assets/images/inauguration/lighting-1.webp',
+  './assets/images/inauguration/lighting-3.webp',
   './assets/images/interior/interior-2.webp',
-  './assets/images/exterior/tower-tilted.webp',
+  './assets/images/inauguration/parade.webp',
+  './assets/images/interior/interior-3.webp',
 ];
 
 export default function HeroScroll() {
@@ -107,49 +107,51 @@ export default function HeroScroll() {
               <span>Pathanapuram, Kollam, Kerala</span>
             </div>
 
-            <div style={{ position: 'relative', display: 'block', width: 'fit-content', margin: '0 auto 1.35rem' }}>
-              {new Date() <= new Date('2026-12-27T23:59:59') && (
-                <svg
-                  viewBox="0 0 24 22"
-                  fill="none"
-                  aria-hidden="true"
-                  style={{
-                    position: 'absolute',
-                    width: 'clamp(48px, 8vw, 98px)',
-                    height: 'clamp(44px, 7.3vw, 90px)',
-                    top: 'clamp(-34px, -3.2vw, -18px)',
-                    left: 'clamp(-18px, -1.6vw, -9px)',
-                    transform: 'rotate(-24deg)',
-                    pointerEvents: 'none',
-                    zIndex: 3,
-                    filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.55))',
-                  }}
-                >
-                  <path d="M4 15C5 7 12 3 19 6C16 9 16 12 17 15H4Z" fill="#d62828" />
-                  <circle cx="20" cy="6" r="2.5" fill="#ffffff" />
-                  <rect x="2" y="14" width="16" height="4" rx="2" fill="#ffffff" />
-                </svg>
-              )}
-              <h1
-                style={{
-                  fontSize: 'clamp(2.6rem, 6.5vw, 5.2rem)',
-                  fontWeight: 800,
-                  letterSpacing: '-0.04em',
-                  lineHeight: 0.95,
-                  backgroundImage: 'url("./assets/images/hero/johns-tower-hero.webp")',
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center 42%',
-                  WebkitBackgroundClip: 'text',
-                  backgroundClip: 'text',
-                  color: 'transparent',
-                  WebkitTextStroke: '1px rgba(255, 255, 255, 0.22)',
-                  filter: 'brightness(0.95) contrast(1.02) drop-shadow(0 10px 28px rgba(0,0,0,0.85))',
-                  textTransform: 'uppercase',
-                }}
-              >
-                Johns Tower
-              </h1>
-            </div>
+            <h1
+              style={{
+                fontSize: 'clamp(2.4rem, 6.5vw, 5.2rem)',
+                fontWeight: 800,
+                letterSpacing: '-0.04em',
+                lineHeight: 0.95,
+                marginBottom: '1.35rem',
+                backgroundImage: 'url("./assets/images/hero/johns-tower-hero.webp")',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center 42%',
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                color: 'transparent',
+                WebkitTextStroke: '1px rgba(255, 255, 255, 0.22)',
+                filter: 'brightness(0.95) contrast(1.02) drop-shadow(0 10px 28px rgba(0,0,0,0.85))',
+                textTransform: 'uppercase',
+              }}
+            >
+              <span style={{ position: 'relative', display: 'inline-block' }}>
+                {new Date() <= new Date('2026-12-27T23:59:59') && (
+                  <svg
+                    viewBox="0 0 24 22"
+                    fill="none"
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      width: '1.15em',
+                      height: '1.05em',
+                      top: '-0.46em',
+                      left: '-0.22em',
+                      transform: 'rotate(-24deg)',
+                      pointerEvents: 'none',
+                      zIndex: 3,
+                      filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.55))',
+                    }}
+                  >
+                    <path d="M4 15C5 7 12 3 19 6C16 9 16 12 17 15H4Z" fill="#d62828" />
+                    <circle cx="20" cy="6" r="2.5" fill="#ffffff" />
+                    <rect x="2" y="14" width="16" height="4" rx="2" fill="#ffffff" />
+                  </svg>
+                )}
+                J
+              </span>
+              ohns Tower
+            </h1>
 
             <p
               style={{
@@ -201,9 +203,9 @@ export default function HeroScroll() {
             </span>
             <h2
               style={{
-                fontSize: 'clamp(2rem, 4.5vw, 3.4rem)',
+                fontSize: 'clamp(1.5rem, 3.8vw, 3.2rem)',
                 fontWeight: 700,
-                marginBottom: '1rem',
+                marginBottom: '0.75rem',
               }}
             >
               Built for Visibility, Scale &amp; Convenience
@@ -211,9 +213,9 @@ export default function HeroScroll() {
             <p
               style={{
                 color: 'var(--text-secondary)',
-                fontSize: '1.08rem',
+                fontSize: 'clamp(0.88rem, 1.5vw, 1.05rem)',
                 maxWidth: '680px',
-                margin: '0 auto 2.5rem',
+                margin: '0 auto clamp(1.25rem, 3vw, 2.5rem)',
               }}
             >
               Strategically positioned on the main commercial corridor of Pathanapuram, Johns Tower
@@ -222,10 +224,10 @@ export default function HeroScroll() {
             </p>
 
             <div
+              className="hero-cards-grid"
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
-                gap: '1.25rem',
+                gap: 'clamp(0.5rem, 1.5vw, 1.25rem)',
                 textAlign: 'left',
               }}
             >
@@ -244,7 +246,7 @@ export default function HeroScroll() {
                       backdropFilter: 'blur(10px)',
                       border: '1px solid rgba(197, 155, 72, 0.28)',
                       borderRadius: '14px',
-                      padding: '1.25rem',
+                      padding: 'clamp(0.75rem, 1.6vw, 1.25rem)',
                     }}
                   >
                     <Icon size={20} color="var(--accent-gold)" style={{ marginBottom: '0.6rem' }} />
@@ -287,6 +289,14 @@ export default function HeroScroll() {
         }
         .hero-startup {
           animation: heroStartup 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .hero-cards-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        @media (min-width: 768px) {
+          .hero-cards-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+          }
         }
       `}</style>
     </section>
