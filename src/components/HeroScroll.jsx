@@ -110,15 +110,15 @@ export default function HeroScroll() {
             <div style={{ position: 'relative', display: 'block', width: 'fit-content', margin: '0 auto 1.35rem' }}>
               {new Date() <= new Date('2026-12-27T23:59:59') && (
                 <svg
-                  width="98"
-                  height="90"
                   viewBox="0 0 24 22"
                   fill="none"
                   aria-hidden="true"
                   style={{
                     position: 'absolute',
-                    top: '-34px',
-                    left: '-18px',
+                    width: 'clamp(48px, 8vw, 98px)',
+                    height: 'clamp(44px, 7.3vw, 90px)',
+                    top: 'clamp(-34px, -3.2vw, -18px)',
+                    left: 'clamp(-18px, -1.6vw, -9px)',
                     transform: 'rotate(-24deg)',
                     pointerEvents: 'none',
                     zIndex: 3,
