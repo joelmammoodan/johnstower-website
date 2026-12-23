@@ -48,9 +48,9 @@ const sections = [
   },
   {
     eyebrow: 'Interior',
-    title: '1,200 Sq. Ft. Per Floor',
+    title: '1,500 Sq. Ft. Per Floor',
     description:
-      'Each floor spans 1,200 sq. ft. of open, versatile commercial space—featuring clean tiling throughout every floor, bright natural light, and flexible layouts ready for retail or corporate offices.',
+      'Each floor spans 1,500 sq. ft. of open, versatile commercial space—featuring clean tiling throughout every floor, bright natural light, and flexible layouts ready for retail or corporate offices.',
     items: interiorItems,
     reverse: true,
   }
